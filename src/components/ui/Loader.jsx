@@ -88,28 +88,28 @@ export function Loader({ onLoaded }) {
         <button
           type="button"
           onClick={handleSkip}
-          className="cursor-pointer px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-[var(--color-muted)] hover:text-[var(--color-text)] bg-[var(--color-surface)]/80 hover:bg-[var(--color-surface)] border border-slate-700/60 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+          className="mc-button mc-button-secondary px-3 py-1.5 text-xs font-pixel"
         >
           Skip 3D Intro &rarr;
         </button>
       </div>
 
-      <div className="w-full max-w-xs px-6 flex flex-col items-center text-center">
+      <div className="w-full max-w-xs px-6 flex flex-col items-center text-center mc-panel p-6">
         {/* Terminal/Workspace Branding */}
-        <div className="mb-6 flex items-center gap-2">
+        <div className="mb-4 flex items-center gap-2">
           <span
-            className={`inline-block w-2.5 h-2.5 rounded-full bg-[var(--color-accent)] ${
+            className={`inline-block w-2.5 h-2.5 bg-accent border border-outline ${
               prefersReducedMotion ? '' : 'animate-pulse'
             }`}
           />
-          <span className="font-[var(--font-display)] text-sm tracking-widest uppercase text-[var(--color-muted)]">
+          <span className="font-pixel font-bold text-sm tracking-wider uppercase text-text">
             Loading Workspace
           </span>
         </div>
 
-        {/* Progress Bar Container */}
+        {/* Minecraft Style Progress Bar Container */}
         <div
-          className="w-full h-1.5 bg-[var(--color-surface)] rounded-full overflow-hidden border border-slate-800"
+          className="w-full h-3 mc-slot p-0.5 overflow-hidden"
           role="progressbar"
           aria-label="3D asset loading progress"
           aria-valuenow={displayPercent}
@@ -117,17 +117,17 @@ export function Loader({ onLoaded }) {
           aria-valuemax={100}
         >
           <div
-            className={`h-full bg-[var(--color-accent)] ${
+            className={`h-full bg-face ${
               prefersReducedMotion ? '' : 'transition-all duration-200 ease-out'
-            } shadow-[0_0_12px_var(--color-accent)]`}
+            } shadow-[inset_0_1px_0_#8a74ff,inset_0_-1px_0_#3a2694]`}
             style={{ width: `${displayPercent}%` }}
           />
         </div>
 
         {/* Percentage Counter */}
-        <div className="mt-3 flex justify-between w-full text-xs text-[var(--color-muted)] font-mono">
-          <span>Initializing 3D assets</span>
-          <span className="text-[var(--color-text)] font-semibold">{displayPercent}%</span>
+        <div className="mt-3 flex justify-between w-full text-xs text-muted font-pixel">
+          <span>Loading Chunks</span>
+          <span className="text-text font-bold">{displayPercent}%</span>
         </div>
       </div>
     </div>

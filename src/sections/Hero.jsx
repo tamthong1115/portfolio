@@ -1,50 +1,81 @@
 import { profile } from '../data/profile';
+import { useWorkspace } from '../hooks/useWorkspace';
+import { playMinecraftClickSound } from '../utils/soundEffects';
 import Container from '../components/layout/Container';
 
 export function Hero() {
+  const { soundEnabled } = useWorkspace();
+
+  const handleActionClick = () => {
+    if (soundEnabled) {
+      playMinecraftClickSound();
+    }
+  };
+
+  const quickStats = [
+    { index: '01', name: 'Production Web Systems', meta: '4+ Deployed' },
+    { index: '02', name: 'Core Ecosystem', meta: 'React 19 · Java' },
+    { index: '03', name: 'Architecture', meta: 'Microservices & REST' },
+    { index: '04', name: 'Engineering Rigor', meta: '100% CI/CD Tested' },
+  ];
+
   return (
     <section
       id="hero"
-      className="min-h-[100svh] min-h-[100dvh] flex items-center justify-center py-20 sm:py-24"
+      className="min-h-[100svh] min-h-[100dvh] flex flex-col justify-center py-16 sm:py-24"
     >
       <Container>
-        <div className="max-w-3xl p-6 sm:p-10 md:p-12 rounded-3xl bg-surface/75 backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_25px_50px_-12px_rgba(0,0,0,0.5)] pointer-events-auto transition-all duration-300">
-          {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-medium mb-5 shadow-[0_0_12px_rgba(16,185,129,0.15)]">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none" />
-            <span>Available for full-time &amp; contract roles</span>
+        {/* Main Hero Panel */}
+        <div className="w-full max-w-3xl lg:max-w-2xl lg:mr-auto p-6 sm:p-10 md:p-12 mc-panel pointer-events-auto transition-all duration-300 mb-8">
+          {/* Section Kicker */}
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <p className="mc-kicker">
+              <span>01</span>
+              <span>Java &amp; React Ecosystem · Web Systems</span>
+            </p>
+
+            {/* Status Beacon Badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#136336]/20 border-2 border-[#45c27a] text-[#45c27a] text-xs font-mono font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+              <span className="w-2 h-2 bg-[#45c27a] animate-pulse motion-reduce:animate-none" />
+              <span>Available for roles</span>
+            </div>
           </div>
 
-          <h1 className="text-[clamp(2.5rem,6vw+1rem,4.75rem)] font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-text via-text to-accent/90 tracking-tight leading-[1.08] mb-3">
+          {/* Large Minecraft / PlayHorizon Display Heading */}
+          <h1 className="text-[clamp(2.4rem,5.5vw+1rem,4.5rem)] font-pixel font-bold text-text tracking-normal leading-[1.05] mb-3">
             {profile.name}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-2.5 mb-5">
-            <p className="text-lg sm:text-2xl font-display font-semibold text-accent">
+          <div className="flex flex-wrap items-center gap-3 mb-6">
+            <p className="text-xl sm:text-2xl font-pixel font-semibold text-accent">
               {profile.title}
             </p>
-            <span className="text-muted/40 font-mono hidden sm:inline">•</span>
-            <span className="text-xs sm:text-sm font-mono text-muted bg-bg/60 border border-surface/80 px-2.5 py-1 rounded-lg">
-              React • Next.js • Java
-            </span>
+            <span className="text-muted/60 font-mono hidden sm:inline">•</span>
+            <div className="mc-slot px-3 py-1 text-xs font-mono text-muted">
+              React 19 • Next.js • Spring Boot • PostgreSQL
+            </div>
           </div>
 
           <p className="text-base sm:text-lg font-body text-muted leading-relaxed mb-8 max-w-2xl">
             {profile.tagline}
           </p>
 
+          {/* Minecraft 3D Beveled Action Buttons */}
           <div className="flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-body font-semibold text-sm sm:text-base bg-accent text-bg hover:opacity-95 hover:-translate-y-0.5 transition-all duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent shadow-lg shadow-accent/25 motion-reduce:hover:transform-none"
+              onClick={handleActionClick}
+              className="mc-button mc-button-primary px-6 py-3.5 text-sm sm:text-base"
             >
-              View projects
+              <span>Explore Projects</span>
+              <span aria-hidden="true">→</span>
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-body font-semibold text-sm sm:text-base border border-surface/90 text-text bg-surface/50 hover:bg-surface hover:-translate-y-0.5 transition-all duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:hover:transform-none"
+              onClick={handleActionClick}
+              className="mc-button mc-button-secondary px-6 py-3.5 text-sm sm:text-base"
             >
-              Contact
+              <span>Contact</span>
             </a>
             {profile.resume && (
               <a
@@ -52,15 +83,39 @@ export function Hero() {
                 download="Truong_Tam_Thong_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-body font-semibold text-sm sm:text-base border border-accent/40 text-text bg-accent/10 hover:bg-accent/20 hover:-translate-y-0.5 transition-all duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:hover:transform-none"
+                onClick={handleActionClick}
+                className="mc-button mc-button-secondary px-6 py-3.5 text-sm sm:text-base border-accent/40"
               >
-                <svg className="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                <svg className="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="square" strokeLinejoin="miter" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
                 </svg>
                 <span>Download Resume</span>
               </a>
             )}
           </div>
+        </div>
+
+        {/* PlayHorizon "At a Glance" Stats Index */}
+        <div className="w-full max-w-3xl lg:max-w-2xl lg:mr-auto pointer-events-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {quickStats.map((stat) => (
+              <div
+                key={stat.index}
+                className="mc-panel p-3.5 flex flex-col justify-between gap-2 transition-transform duration-100 hover:-translate-y-0.5"
+              >
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-pixel text-accent font-bold">{stat.index}</span>
+                  <span className="font-mono text-muted text-[11px]">{stat.meta}</span>
+                </div>
+                <span className="font-pixel text-xs sm:text-sm text-text font-medium leading-snug">
+                  {stat.name}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="text-[11px] font-mono text-muted/60 mt-3 uppercase tracking-wider">
+            Engineered with React 19, Three.js, and Java backend microservices.
+          </p>
         </div>
       </Container>
     </section>

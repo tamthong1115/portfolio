@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { setLenisInstance } from '../hooks/useLenis';
 
@@ -8,9 +9,9 @@ export function LenisProvider({ children }) {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    // Initialize Lenis with autoRaf: false so R3F's useFrame drives the clock
+    // Initialize Lenis with autoRaf: true so smooth scrolling and anchor jumps work reliably across all tiers & states
     const instance = new Lenis({
-      autoRaf: false,
+      autoRaf: true,
       smoothWheel: !prefersReducedMotion,
       syncTouch: false,
       duration: prefersReducedMotion ? 0 : 1.2,
@@ -23,9 +24,32 @@ export function LenisProvider({ children }) {
     lenisRef.current = instance;
     setLenisInstance(instance);
 
+    // Sync Lenis scroll with GSAP ScrollTrigger
+    instance.on('scroll', ScrollTrigger.update);
+
     // Global reference for debugging and external controls
     if (typeof window !== 'undefined') {
       window.lenis = instance;
+    }
+
+    // Handle initial hash in URL if opened directly (e.g. #contact, #projects)
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const initialHash = window.location.hash;
+      if (initialHash.length > 1) {
+        setTimeout(() => {
+          const target = document.querySelector(initialHash);
+          if (target) {
+            try {
+              instance.scrollTo(target, {
+                offset: 0,
+                immediate: true,
+              });
+            } catch {
+              target.scrollIntoView();
+            }
+          }
+        }, 150);
+      }
     }
 
     // Intercept in-page anchor links to scroll smoothly via Lenis
@@ -37,11 +61,15 @@ export function LenisProvider({ children }) {
           const target = document.querySelector(href);
           if (target) {
             e.preventDefault();
-            instance.scrollTo(target, {
-              offset: 0,
-              immediate: prefersReducedMotion,
-              duration: prefersReducedMotion ? 0 : 1.2,
-            });
+            try {
+              instance.scrollTo(target, {
+                offset: 0,
+                immediate: prefersReducedMotion,
+                duration: prefersReducedMotion ? 0 : 1.2,
+              });
+            } catch {
+              target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }
             // Update URL hash cleanly without instant native jump
             if (window.history.pushState) {
               window.history.pushState(null, '', href);

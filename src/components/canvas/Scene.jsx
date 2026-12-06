@@ -1,14 +1,14 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useDeviceTier } from '../../hooks/useDeviceTier';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useWorkspace } from '../../hooks/useWorkspace';
 import posterDeskUrl from '../../assets/poster-desk.webp';
-
-// Dynamically lazy-load 3D canvas so low-tier devices skip WebGL library download entirely
-const ThreeCanvas = lazy(() => import('./ThreeCanvas'));
+import ThreeCanvas from './ThreeCanvas';
 
 export function Scene() {
   const detectedTier = useDeviceTier();
   const prefersReducedMotion = useReducedMotion();
+  const { sceneMode } = useWorkspace();
   const [showDevControls, setShowDevControls] = useState(false);
   const [downgradedTier, setDowngradedTier] = useState(null);
 
@@ -27,9 +27,11 @@ export function Scene() {
     }
   }, []);
 
-  // Use static poster if tier is 'low' or if reduced motion is requested on a non-high device
+  // Use static poster ONLY for classic desk mode on low tier devices.
+  // The Minecraft voxel diorama is lightweight (25 procedural boxes) and renders natively everywhere.
   const shouldUsePoster =
-    activeTier === 'low' || (prefersReducedMotion && activeTier !== 'high');
+    sceneMode !== 'minecraft' &&
+    (activeTier === 'low' || (prefersReducedMotion && activeTier !== 'high'));
 
   if (shouldUsePoster) {
     return (
@@ -83,10 +85,11 @@ export function Scene() {
         left: 0,
         right: 0,
         bottom: 0,
-        zIndex: 0,
+        zIndex: 1,
         pointerEvents: 'auto',
+        backgroundColor: '#0e0b26',
       }}
-      className="fixed inset-0 z-0 pointer-events-auto"
+      className="fixed inset-0 z-0 pointer-events-auto bg-[#0e0b26]"
       aria-hidden="true"
     >
       <Suspense fallback={null}>

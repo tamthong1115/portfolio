@@ -111,38 +111,38 @@ export function RetroTerminalModal() {
         aria-modal="true"
         aria-label="Retro CRT Terminal Emulator"
         style={{ '--crt-color': crtColor }}
-        className="relative w-full max-w-3xl h-[85vh] max-h-[620px] flex flex-col rounded-2xl bg-[#070e17]/95 border-2 border-[var(--crt-color)]/60 shadow-[0_0_30px_rgba(0,0,0,0.8),0_0_15px_var(--crt-color)] crt-screen overflow-hidden text-[var(--crt-color)] font-mono"
+        className="relative w-full max-w-3xl h-[85vh] max-h-[620px] flex flex-col mc-panel border-2 border-outline crt-screen overflow-hidden text-[var(--crt-color)] font-mono shadow-[0_12px_40px_rgba(0,0,0,0.95)]"
       >
         {/* Vintage Terminal Title Bar */}
-        <header className="relative z-20 flex items-center justify-between px-3 sm:px-4 py-2.5 bg-surface/90 border-b border-[var(--crt-color)]/30 select-none">
-          {/* Traffic light control dots */}
+        <header className="relative z-20 flex items-center justify-between px-3 sm:px-4 py-2.5 bg-[#120f26] border-b-2 border-outline select-none">
+          {/* Blocky control buttons */}
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={closeTerminal}
               title="Close terminal (ESC)"
               aria-label="Close terminal"
-              className="w-3.5 h-3.5 rounded-full bg-rose-500 hover:opacity-80 transition-opacity cursor-pointer border border-rose-600 focus-visible:outline-2 focus-visible:outline-accent"
+              className="w-3.5 h-3.5 bg-rose-500 hover:opacity-80 transition-opacity cursor-pointer border border-outline focus-visible:outline-2 focus-visible:outline-accent"
             />
             <button
               type="button"
               onClick={clearHistory}
               title="Clear terminal (Ctrl+L)"
               aria-label="Clear terminal"
-              className="w-3.5 h-3.5 rounded-full bg-amber-500 hover:opacity-80 transition-opacity cursor-pointer border border-amber-600 focus-visible:outline-2 focus-visible:outline-accent"
+              className="w-3.5 h-3.5 bg-amber-500 hover:opacity-80 transition-opacity cursor-pointer border border-outline focus-visible:outline-2 focus-visible:outline-accent"
             />
             <button
               type="button"
               onClick={() => setIsMatrixMode((prev) => !prev)}
               title="Toggle Matrix mode"
               aria-label="Toggle Matrix easter egg"
-              className="w-3.5 h-3.5 rounded-full bg-emerald-500 hover:opacity-80 transition-opacity cursor-pointer border border-emerald-600 focus-visible:outline-2 focus-visible:outline-accent"
+              className="w-3.5 h-3.5 bg-emerald-500 hover:opacity-80 transition-opacity cursor-pointer border border-outline focus-visible:outline-2 focus-visible:outline-accent"
             />
           </div>
 
           {/* Window Title */}
-          <div className="text-xs sm:text-sm font-bold tracking-wider crt-subtle-glow truncate px-2">
-            thong@portfolio: ~ (VT100) — {currentTheme?.label || 'CRT'}
+          <div className="text-xs sm:text-sm font-pixel font-bold tracking-wider crt-subtle-glow truncate px-2 text-text">
+            thong@portfolio: ~ (COMMAND_BLOCK) — {currentTheme?.label || 'CRT'}
           </div>
 
           {/* Close button with text */}
@@ -150,7 +150,7 @@ export function RetroTerminalModal() {
             type="button"
             onClick={closeTerminal}
             aria-label="Close terminal window"
-            className="text-xs font-mono px-2 py-0.5 rounded border border-[var(--crt-color)]/40 hover:bg-[var(--crt-color)]/20 transition-colors cursor-pointer"
+            className="mc-button mc-button-secondary text-xs font-pixel px-2 py-0.5"
           >
             ESC
           </button>

@@ -22,3 +22,7 @@ src/assets/models/raw/
 *.glb
 !src/assets/models/desk.glb
 !public/models/desk.glb
+
+
+docs
+docs/

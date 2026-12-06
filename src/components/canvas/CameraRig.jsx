@@ -4,7 +4,6 @@ import { PerspectiveCamera } from '@react-three/drei';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { useLenis } from '../../hooks/useLenis';
 import { CAMERA_STOPS } from '../../data/cameraStops';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,7 +12,6 @@ export function CameraRig() {
   const scrollRigRef = useRef(null);
   const idleRigRef = useRef(null);
   const cameraRef = useRef(null);
-  const lenis = useLenis();
   const prefersReducedMotion = useReducedMotion();
 
   // Internal state object updated by GSAP ScrollTrigger timeline
@@ -190,12 +188,8 @@ export function CameraRig() {
     }
   }, []);
 
-  // Frame tick: Drive Lenis, ScrollTrigger, camera rig transform, and additive idle float
+  // Frame tick: Update ScrollTrigger, camera rig transform, and additive idle float
   useFrame((state) => {
-    // Drive Lenis from R3F's single render loop
-    if (lenis) {
-      lenis.raf(performance.now());
-    }
     ScrollTrigger.update();
 
     // Apply scroll-driven position to scrollRig

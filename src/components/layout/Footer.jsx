@@ -1,22 +1,31 @@
 import { profile } from '../../data/profile';
 import { sections } from '../../data/sections';
+import { useWorkspace } from '../../hooks/useWorkspace';
+import { playMinecraftClickSound } from '../../utils/soundEffects';
 import Container from './Container';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const { soundEnabled } = useWorkspace();
+
+  const handleLinkClick = () => {
+    if (soundEnabled) {
+      playMinecraftClickSound();
+    }
+  };
 
   return (
-    <footer className="border-t border-surface/80 bg-bg/90 backdrop-blur-md py-12 relative z-10">
+    <footer className="border-t-2 border-outline bg-[#07060f]/95 py-12 relative z-10 shadow-[0_-2px_0_#07060b]">
       <Container className="flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex flex-col sm:items-start items-center text-center sm:text-left gap-1">
-          <p className="font-display font-bold text-text text-base">
+          <p className="font-pixel font-bold text-text text-base sm:text-lg uppercase tracking-wider">
             {profile.name}
           </p>
           <p className="text-xs text-muted font-body">
             &copy; {currentYear} {profile.name}. All rights reserved.
           </p>
-          <p className="text-xs text-muted font-body">
-            3D Model: Retro Computer Workspace (CC-BY 4.0).
+          <p className="text-[11px] text-muted/60 font-mono mt-1">
+            Not an official Minecraft product. Inspired by playhorizon.dev.
           </p>
         </div>
 
@@ -27,7 +36,8 @@ export function Footer() {
               <li key={sec.id}>
                 <a
                   href={`#${sec.id}`}
-                  className="text-xs sm:text-sm font-body text-muted hover:text-text transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded"
+                  onClick={handleLinkClick}
+                  className="text-xs font-pixel uppercase tracking-wider text-muted hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {sec.label}
                 </a>
@@ -37,11 +47,12 @@ export function Footer() {
         </nav>
 
         {/* External Links */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           {profile.email && (
             <a
               href={`mailto:${profile.email}`}
-              className="text-xs sm:text-sm font-body text-muted hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded"
+              onClick={handleLinkClick}
+              className="mc-button mc-button-secondary text-xs px-3 py-1 font-pixel"
             >
               Email
             </a>
@@ -51,7 +62,8 @@ export function Footer() {
               href={profile.links.github}
               target="_blank"
               rel="noreferrer"
-              className="text-xs sm:text-sm font-body text-muted hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded"
+              onClick={handleLinkClick}
+              className="mc-button mc-button-secondary text-xs px-3 py-1 font-pixel"
             >
               GitHub
             </a>
@@ -61,20 +73,10 @@ export function Footer() {
               href={profile.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="text-xs sm:text-sm font-body text-muted hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded"
+              onClick={handleLinkClick}
+              className="mc-button mc-button-secondary text-xs px-3 py-1 font-pixel"
             >
               LinkedIn
-            </a>
-          )}
-          {profile.resume && (
-            <a
-              href={profile.resume}
-              download="Truong_Tam_Thong_Resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs sm:text-sm font-body text-muted hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded"
-            >
-              Resume
             </a>
           )}
         </div>

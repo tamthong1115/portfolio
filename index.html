@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="background-color: #0e0b26; color: #f4f2ff;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,17 @@
       name="description"
       content="Portfolio of Truong Tam Thong, a Fullstack Engineer building scalable web apps with React, Next.js, and Java microservices."
     />
-    <meta name="theme-color" content="#0b0f19" />
+    <meta name="theme-color" content="#0e0b26" />
+
+    <style>
+      html, body, #root {
+        background-color: #0e0b26 !important;
+        color: #f4f2ff;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
+    </style>
 
     <!-- Favicon & Touch Icons -->
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
@@ -49,8 +59,8 @@
       }
     </script>
   </head>
-  <body>
-    <div id="root"></div>
+  <body style="background-color: #0e0b26; color: #f4f2ff;">
+    <div id="root" style="background-color: #0e0b26; min-height: 100vh;"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

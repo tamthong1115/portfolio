@@ -1,12 +1,24 @@
-export function ProjectCard({ project }) {
+import { useWorkspace } from '../../hooks/useWorkspace';
+import { playMinecraftClickSound } from '../../utils/soundEffects';
+
+export function ProjectCard({ project, index = 1 }) {
   const hasLiveLink = Boolean(project.links?.live && project.links.live.trim() !== '');
   const hasRepoLink = Boolean(project.links?.repo && project.links.repo.trim() !== '');
+  const { soundEnabled } = useWorkspace();
+
+  const handleLinkClick = () => {
+    if (soundEnabled) {
+      playMinecraftClickSound();
+    }
+  };
+
+  const formattedIndex = index < 10 ? `0${index}` : `${index}`;
 
   return (
-    <article className="group bg-surface/75 backdrop-blur-xl rounded-3xl border border-white/10 overflow-hidden flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.6),0_0_20px_rgba(129,140,248,0.12)] motion-reduce:hover:transform-none pointer-events-auto shadow-[inset_0_1px_1px_rgba(255,255,255,0.06),0_10px_25px_-5px_rgba(0,0,0,0.3)]">
+    <article className="group mc-panel flex flex-col justify-between transition-all duration-200 pointer-events-auto hover:border-accent hover:-translate-y-1">
       <div>
-        {/* Project Image or Neutral Placeholder */}
-        <div className="relative aspect-video w-full overflow-hidden bg-bg/60 border-b border-surface/50">
+        {/* Project Image Frame */}
+        <div className="relative aspect-video w-full overflow-hidden bg-[#0c0a16] border-b-2 border-outline">
           {project.image ? (
             <>
               <img
@@ -17,44 +29,36 @@ export function ProjectCard({ project }) {
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:group-hover:transform-none"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-surface/80 via-transparent to-transparent pointer-events-none opacity-50 group-hover:opacity-20 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0e0b26]/90 via-transparent to-transparent pointer-events-none opacity-60" />
             </>
           ) : (
             <div
-              className="w-full h-full flex flex-col items-center justify-center bg-surface/40 p-6 text-center select-none"
+              className="w-full h-full flex flex-col items-center justify-center bg-[#120f26] p-6 text-center select-none"
               aria-label={`${project.title} placeholder visual`}
             >
-              <div className="w-12 h-12 rounded-xl bg-bg/80 border border-surface flex items-center justify-center text-accent mb-3">
-                <svg
-                  className="w-6 h-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.5"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
-                  />
-                </svg>
+              <div className="w-12 h-12 mc-slot flex items-center justify-center text-accent mb-3">
+                <span className="font-pixel text-xl font-bold">#</span>
               </div>
-              <span className="text-xs font-display font-medium text-muted tracking-wide uppercase">
+              <span className="text-xs font-pixel text-muted tracking-wide uppercase">
                 Preview coming soon
               </span>
             </div>
           )}
+
+          {/* Top-Right Index Pill */}
+          <div className="absolute top-3 right-3 mc-slot px-2 py-0.5 text-[11px] font-pixel text-accent font-bold">
+            {formattedIndex}
+          </div>
         </div>
 
         {/* Card Body */}
         <div className="p-6">
-          <div className="flex items-center justify-between gap-3 mb-2">
-            <h3 className="text-lg sm:text-xl font-display font-bold text-text group-hover:text-accent transition-colors duration-200">
+          <div className="flex items-start justify-between gap-3 mb-2">
+            <h3 className="text-lg sm:text-xl font-pixel font-bold text-text group-hover:text-accent transition-colors duration-150">
               {project.title}
             </h3>
             {project.role && (
-              <span className="text-[11px] font-mono font-medium text-accent bg-accent/10 border border-accent/30 px-2.5 py-0.5 rounded-full shrink-0">
+              <span className="mc-slot px-2.5 py-1 text-[10px] font-pixel font-bold text-accent shrink-0 uppercase tracking-wider">
                 {project.role}
               </span>
             )}
@@ -64,13 +68,13 @@ export function ProjectCard({ project }) {
             {project.summary}
           </p>
 
-          {/* Tech Stack Tags */}
+          {/* Tech Stack Tags as Minecraft Inventory Item Badges */}
           {project.stack && project.stack.length > 0 && (
             <ul className="flex flex-wrap gap-1.5 mb-2" aria-label="Technologies used">
               {project.stack.map((tech) => (
                 <li
                   key={tech}
-                  className="text-xs font-mono text-muted bg-bg/80 border border-surface/90 px-2.5 py-1 rounded-md"
+                  className="mc-slot text-[11px] font-mono text-muted px-2 py-0.5"
                 >
                   {tech}
                 </li>
@@ -80,20 +84,19 @@ export function ProjectCard({ project }) {
         </div>
       </div>
 
-      {/* Card Footer / Links (Only rendered if live or repo exists) */}
+      {/* Card Footer / Links */}
       {(hasLiveLink || hasRepoLink) && (
-        <div className="px-6 py-4 bg-bg/40 border-t border-surface/60 flex items-center gap-4">
+        <div className="px-6 py-4 bg-[#120f26] border-t-2 border-outline flex items-center gap-3">
           {hasLiveLink && (
             <a
               href={project.links.live}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-body font-semibold text-text hover:text-accent transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded py-1 px-1.5 -ml-1.5"
+              onClick={handleLinkClick}
+              className="mc-button mc-button-primary px-3.5 py-1.5 text-xs font-pixel"
             >
-              <span>Live</span>
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-              </svg>
+              <span>Live Demo</span>
+              <span aria-hidden="true">↗</span>
             </a>
           )}
           {hasRepoLink && (
@@ -101,11 +104,12 @@ export function ProjectCard({ project }) {
               href={project.links.repo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-body font-semibold text-text hover:text-accent transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded py-1 px-1.5"
+              onClick={handleLinkClick}
+              className="mc-button mc-button-secondary px-3.5 py-1.5 text-xs font-pixel"
             >
-              <span>Code</span>
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+              <span>Source Code</span>
+              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
             </a>
           )}

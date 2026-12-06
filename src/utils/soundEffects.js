@@ -288,3 +288,234 @@ export function playChairSwivelSound() {
     // Graceful fallback
   }
 }
+
+/**
+ * Authentic Minecraft GUI button click sound
+ * Crisp wood/stone click with quick pitch decay & percussive transient
+ */
+export function playMinecraftClickSound() {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+
+    // Transient oscillator (pitch drop pop)
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(1150, now);
+    osc.frequency.exponentialRampToValueAtTime(280, now + 0.035);
+
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.04);
+
+    // Subtle wooden body resonance
+    const subOsc = ctx.createOscillator();
+    const subGain = ctx.createGain();
+
+    subOsc.type = 'sine';
+    subOsc.frequency.setValueAtTime(360, now);
+    subOsc.frequency.exponentialRampToValueAtTime(120, now + 0.025);
+
+    subGain.gain.setValueAtTime(0.12, now);
+    subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+
+    subOsc.connect(subGain);
+    subGain.connect(ctx.destination);
+
+    subOsc.start(now);
+    subOsc.stop(now + 0.03);
+  } catch {
+    // Graceful fallback
+  }
+}
+
+/**
+ * Authentic Minecraft Chest opening/closing creak sound
+ */
+export function playChestCreakSound(isOpen = true) {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sawtooth';
+    if (isOpen) {
+      osc.frequency.setValueAtTime(170, now);
+      osc.frequency.linearRampToValueAtTime(260, now + 0.12);
+    } else {
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.linearRampToValueAtTime(140, now + 0.09);
+    }
+
+    gain.gain.setValueAtTime(0.09, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + (isOpen ? 0.14 : 0.1));
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + (isOpen ? 0.15 : 0.11));
+
+    // Latch click
+    const latchOsc = ctx.createOscillator();
+    const latchGain = ctx.createGain();
+    latchOsc.type = 'triangle';
+    latchOsc.frequency.setValueAtTime(isOpen ? 650 : 420, now + (isOpen ? 0.1 : 0.01));
+    latchOsc.frequency.exponentialRampToValueAtTime(150, now + (isOpen ? 0.14 : 0.05));
+
+    latchGain.gain.setValueAtTime(0.12, now + (isOpen ? 0.1 : 0.01));
+    latchGain.gain.exponentialRampToValueAtTime(0.001, now + (isOpen ? 0.15 : 0.06));
+
+    latchOsc.connect(latchGain);
+    latchGain.connect(ctx.destination);
+
+    latchOsc.start(now + (isOpen ? 0.1 : 0.01));
+    latchOsc.stop(now + (isOpen ? 0.16 : 0.07));
+  } catch {
+    // Graceful fallback
+  }
+}
+
+/**
+ * Minecraft Crafting Table item pop sound
+ */
+export function playCraftingPopSound() {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(420, now);
+    osc.frequency.exponentialRampToValueAtTime(950, now + 0.07);
+
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.08);
+  } catch {
+    // Graceful fallback
+  }
+}
+
+/**
+ * Minecraft XP Orb pickup sound (iconic high-pitch crystal chime)
+ */
+export function playXpOrbSound() {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    // High crystalline chime with slight pitch rise (pling!)
+    osc.type = 'sine';
+    const baseFreq = 950 + Math.random() * 200;
+    osc.frequency.setValueAtTime(baseFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.08);
+
+    gain.gain.setValueAtTime(0.2, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.17);
+  } catch {
+    // Graceful fallback
+  }
+}
+
+/**
+ * Minecraft Villager nostalgic "Hrrr" greeting sound
+ */
+export function playVillagerSound() {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+
+    // Nasal vowel formant filter
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(650, now);
+    filter.Q.setValueAtTime(3.5, now);
+
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(175, now);
+    osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.35);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.22, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.4);
+  } catch {
+    // Graceful fallback
+  }
+}
+
+/**
+ * Minecraft Level-Up celebratory arpeggio chime
+ */
+export function playLevelUpSound() {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    // C5, E5, G5, C6 triumphant arpeggio
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      const startTime = now + i * 0.07;
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.18, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.25);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + 0.26);
+    });
+  } catch {
+    // Graceful fallback
+  }
+}
+
